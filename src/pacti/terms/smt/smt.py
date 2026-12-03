@@ -433,10 +433,6 @@ class SmtTermList(TermList):  # noqa: WPS338
         simplify: bool = True,
         tactics_order: Optional[List[int]] = None,
     ) -> Tuple[SmtTermList, TacticStatistics]:
-        # Existential projection does not distribute over conjunction: project the
-        # terms that mention a variable to eliminate together, as one term, so that
-        # links between them through that variable are kept. (Universal projection,
-        # used when refining, does distribute, so refining stays term by term.)
         terms = self.terms
         if not refine:
             linked = [t for t in terms if list_intersection(vars_to_elim, t.vars)]
